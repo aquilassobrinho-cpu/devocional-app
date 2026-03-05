@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+<meta name="theme-color" content="#0f0e17"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Devocional"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<title>Devocional — Estudo Bíblico</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23c8a84b'/><text y='.9em' font-size='70' text-anchor='middle' x='50'>🕊</text></svg>"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{font-family:'Crimson Text',Georgia,serif;background:#0f0e17;color:#f2e8d5;min-height:100%;min-height:-webkit-fill-available;overscroll-behavior:none}
+.app{min-height:100vh;min-height:-webkit-fill-available;background:radial-gradient(ellipse at 20% 10%,#1a1830 0%,#0f0e17 55%,#0a0d1a 100%);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.header{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;padding-top:calc(1rem + env(safe-area-inset-top));border-bottom:1px solid rgba(200,168,75,.15);position:sticky;top:0;z-index:100;background:rgba(15,14,23,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.logo{display:flex;align-items:center;gap:.6rem}
+.logo-icon{width:34px;height:34px;background:linear-gradient(135deg,#c8a84b,#8b6914);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.logo-name{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;line-height:1.2}
+.logo-sub{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:#c8a84b}
+.tag{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:#4ade80;border:1px solid rgba(74,222,128,.3);padding:.22rem .65rem;border-radius:20px;white-space:nowrap}
+.screen{display:none}
+.screen.active{display:flex}
+#setup-screen{flex-direction:column;align-items:center;padding:2rem 1.25rem 3rem;text-align:center;gap:0}
+.setup-icon{font-size:3rem;margin-bottom:1rem}
+.setup-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,6vw,2.2rem);font-weight:700;margin-bottom:.75rem}
+.setup-desc{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:#8a7f6e;line-height:1.65;font-style:italic;max-width:320px;margin-bottom:2rem}
+.steps-setup{display:flex;flex-direction:column;gap:1rem;width:100%;max-width:440px;margin-bottom:2rem}
+.step-box{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:1.1rem 1.25rem;display:flex;gap:.9rem;align-items:flex-start;text-align:left}
+.step-num{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#c8a84b,#8b6914);color:#0f0e17;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-content{flex:1}
+.step-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;margin-bottom:.25rem;color:#f2e8d5}
+.step-body{font-size:.9rem;color:#8a7f6e;line-height:1.5}
+.step-body a{color:#c8a84b;text-decoration:underline}
+.step-body code{background:rgba(200,168,75,.12);color:#e2c97e;padding:.1rem .35rem;border-radius:4px;font-size:.82rem;font-family:monospace}
+.key-input-wrap{width:100%;max-width:440px;display:flex;flex-direction:column;gap:.65rem}
+.key-input{width:100%;padding:.9rem 1.1rem;background:rgba(255,255,255,.05);border:1px solid rgba(200,168,75,.25);border-radius:12px;color:#f2e8d5;font-family:'Crimson Text',serif;font-size:1rem;outline:none;transition:border-color .2s;-webkit-appearance:none}
+.key-input:focus{border-color:rgba(200,168,75,.6)}
+.key-input::placeholder{color:#5a5040}
+#upload-screen{flex-direction:column;align-items:center;padding:2.5rem 1.25rem 3rem;text-align:center;gap:0}
+.eyebrow{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:#c8a84b;margin-bottom:1rem}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,7vw,3rem);font-weight:700;line-height:1.15;max-width:360px;margin-bottom:.85rem}
+.hero-title em{font-style:italic;color:#c8a84b}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:#8a7f6e;max-width:320px;line-height:1.65;margin-bottom:2rem;font-style:italic}
+.upload-zone{width:100%;max-width:440px;border:2px dashed rgba(200,168,75,.35);border-radius:20px;padding:2.25rem 1.25rem;cursor:pointer;transition:all .25s;background:rgba(200,168,75,.03);touch-action:manipulation}
+.upload-zone.drag-over{border-color:rgba(200,168,75,.8);background:rgba(200,168,75,.08)}
+.upload-icon{font-size:2.75rem;margin-bottom:.65rem}
+.upload-title{font-family:'Playfair Display',serif;font-size:1.15rem;margin-bottom:.35rem}
+.upload-hint{font-size:.9rem;color:#8a7f6e;margin-bottom:1.25rem;line-height:1.5}
+.upload-btns{display:flex;flex-direction:column;gap:.65rem;align-items:center}
+.btn-gold{background:linear-gradient(135deg,#c8a84b,#8b6914);color:#0f0e17;font-family:'Crimson Text',serif;font-size:1rem;font-weight:600;letter-spacing:.05em;padding:.8rem 2rem;border-radius:50px;border:none;cursor:pointer;transition:all .15s;width:100%;max-width:280px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:.5rem;touch-action:manipulation}
+.btn-gold:active{transform:scale(.97);opacity:.9}
+.btn-gold:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn-outline{background:transparent;color:#c8a84b;font-family:'Crimson Text',serif;font-size:1rem;padding:.75rem 2rem;border-radius:50px;border:1px solid rgba(200,168,75,.4);cursor:pointer;transition:all .15s;width:100%;max-width:280px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:.5rem;touch-action:manipulation}
+.btn-outline:active{background:rgba(200,168,75,.08)}
+.btn-ghost{background:transparent;color:#8a7f6e;font-family:'Crimson Text',serif;font-size:1rem;padding:.75rem 1.5rem;border-radius:50px;border:1px solid rgba(138,127,110,.3);cursor:pointer;transition:all .15s;min-height:48px;touch-action:manipulation}
+.btn-ghost:active{color:#f2e8d5;border-color:rgba(242,232,213,.3)}
+.btn-green{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;font-family:'Crimson Text',serif;font-size:1rem;font-weight:600;letter-spacing:.05em;padding:.8rem 2rem;border-radius:50px;border:none;cursor:pointer;width:100%;max-width:440px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:.5rem;touch-action:manipulation;transition:all .15s}
+.btn-green:active{transform:scale(.97);opacity:.9}
+.preview-wrap{width:100%;max-width:440px;display:none}
+.preview-img{width:100%;border-radius:16px;border:1px solid rgba(200,168,75,.2);max-height:50vh;object-fit:cover;display:block}
+.preview-actions{display:flex;flex-direction:column;gap:.65rem;align-items:center;margin-top:1rem}
+.error-box{background:rgba(200,60,60,.08);border:1px solid rgba(200,60,60,.25);border-radius:12px;padding:1rem 1.25rem;margin-top:1rem;color:#e88;font-size:.95rem;width:100%;max-width:440px;text-align:center;display:none;line-height:1.5}
+.key-badge{display:flex;align-items:center;gap:.5rem;margin-top:1.5rem;padding:.6rem 1rem;background:rgba(74,222,128,.06);border:1px solid rgba(74,222,128,.2);border-radius:20px;font-size:.82rem;color:#4ade80}
+.install-banner{background:rgba(200,168,75,.08);border:1px solid rgba(200,168,75,.2);border-radius:14px;padding:1rem 1.25rem;margin-top:1.5rem;width:100%;max-width:440px;display:none;align-items:center;gap:.75rem}
+.install-banner.show{display:flex}
+.install-text{flex:1;font-size:.88rem;color:#d4c9b0;line-height:1.45}
+.install-text strong{color:#c8a84b}
+.install-close{color:#8a7f6e;font-size:1.1rem;cursor:pointer;padding:.25rem;flex-shrink:0}
+#loading-screen{flex-direction:column;align-items:center;justify-content:center;min-height:70vh;gap:1.75rem;padding:2rem}
+.orb{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#c8a84b,#8b6914);animation:pulse 2s ease-in-out infinite;display:flex;align-items:center;justify-content:center;font-size:2rem}
+@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 20px rgba(200,168,75,.3)}50%{transform:scale(1.09);box-shadow:0 0 50px rgba(200,168,75,.5)}}
+.loading-title{font-family:'Playfair Display',serif;font-size:1.35rem;font-style:italic;text-align:center}
+.steps-load{display:flex;flex-direction:column;gap:.4rem;text-align:center}
+.step-item{font-size:.9rem;font-style:italic;font-family:'Cormorant Garamond',serif;transition:opacity .4s,color .4s}
+#results-screen{flex-direction:column;padding:0 0 5rem}
+.results-hdr{text-align:center;padding:2rem 1.25rem 1.75rem;border-bottom:1px solid rgba(200,168,75,.12)}
+.results-eye{font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:#c8a84b;margin-bottom:.65rem}
+.results-title{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,5.5vw,2.2rem);font-weight:700;line-height:1.2;margin-bottom:.75rem}
+.results-verse{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;color:#c8a84b;line-height:1.6;padding:0 .5rem}
+.results-body{padding:1.25rem 1rem 1.5rem;display:flex;flex-direction:column;gap:1rem}
+.central{background:rgba(200,168,75,.06);border:1px solid rgba(200,168,75,.18);border-radius:14px;padding:1.5rem 1.25rem;position:relative;overflow:hidden}
+.central::before{content:'❝';position:absolute;top:-.5rem;left:1rem;font-size:4rem;color:rgba(200,168,75,.1);font-family:Georgia,serif;line-height:1}
+.central-lbl{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:#c8a84b;margin-bottom:.5rem}
+.central-txt{font-family:'Cormorant Garamond',serif;font-size:1.1rem;line-height:1.7}
+.card{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07);border-radius:14px;overflow:hidden;transition:border-color .2s}
+.card-hdr{display:flex;align-items:center;gap:.9rem;padding:1.1rem;cursor:pointer;user-select:none;touch-action:manipulation;-webkit-user-select:none}
+.card-hdr:active{background:rgba(200,168,75,.04)}
+.card-num{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,rgba(200,168,75,.18),rgba(139,105,20,.18));border:1px solid rgba(200,168,75,.3);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:.9rem;color:#c8a84b;flex-shrink:0}
+.card-ttl-wrap{flex:1;min-width:0}
+.card-ttl{font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;line-height:1.3;color:#f2e8d5}
+.card-prev{font-size:.85rem;color:#8a7f6e;font-style:italic;font-family:'Cormorant Garamond',serif;margin-top:.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-chev{color:#8a7f6e;font-size:.75rem;transition:transform .2s;flex-shrink:0}
+.card-chev.open{transform:rotate(180deg);color:#c8a84b}
+.card-body{padding:1rem 1.1rem 1.25rem;border-top:1px solid rgba(255,255,255,.05);animation:expand .22s ease-out}
+@keyframes expand{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.card-exp{font-family:'Cormorant Garamond',serif;font-size:1.05rem;line-height:1.75;color:#d4c9b0;margin-bottom:1rem}
+.refs-lbl{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#c8a84b;margin-bottom:.55rem}
+.refs{display:flex;flex-direction:column;gap:.45rem}
+.ref{display:flex;flex-direction:column;padding:.7rem .9rem;background:rgba(200,168,75,.04);border-left:2px solid rgba(200,168,75,.4);border-radius:0 8px 8px 0}
+.ref-book{font-family:'Playfair Display',serif;font-size:.82rem;font-weight:600;color:#c8a84b;margin-bottom:.2rem}
+.ref-text{font-family:'Cormorant Garamond',serif;font-size:.98rem;font-style:italic;color:#9a9080;line-height:1.5}
+.decl{background:linear-gradient(135deg,rgba(200,168,75,.1),rgba(139,105,20,.05));border:1px solid rgba(200,168,75,.22);border-radius:16px;padding:2rem 1.25rem;text-align:center}
+.decl-lbl{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:#c8a84b;margin-bottom:.75rem}
+.decl-txt{font-family:'Playfair Display',serif;font-size:clamp(1rem,4vw,1.25rem);font-style:italic;color:#e2c97e;line-height:1.65}
+.new-wrap{text-align:center;padding-top:.5rem}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(15,14,23,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(200,168,75,.12);padding:.75rem 1rem;padding-bottom:calc(.75rem + env(safe-area-inset-bottom));display:none;justify-content:center;z-index:100}
+.bottom-nav.show{display:flex}
+.nav-btn{background:transparent;border:none;display:flex;flex-direction:column;align-items:center;gap:.25rem;cursor:pointer;padding:.4rem 1.5rem;color:#8a7f6e;font-family:'Crimson Text',serif;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;touch-action:manipulation;transition:color .15s;border-radius:10px;min-height:44px}
+.nav-btn:active{background:rgba(200,168,75,.08)}
+.nav-btn.active{color:#c8a84b}
+.nav-icon{font-size:1.2rem}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(200,168,75,.2);border-radius:2px}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="header">
+  <div class="logo">
+    <div class="logo-icon">🕊️</div>
+    <div>
+      <div class="logo-name">Devocional</div>
+      <div class="logo-sub">Estudo Bíblico</div>
+    </div>
+  </div>
+  <div class="tag">✦ 100% Grátis</div>
+</header>
+
+<!-- SETUP -->
+<section class="screen active" id="setup-screen">
+  <div class="setup-icon">🔑</div>
+  <h1 class="setup-title">Configuração inicial</h1>
+  <p class="setup-desc">Só precisa fazer isso uma vez. Em 2 minutos o app está pronto.</p>
+  <div class="steps-setup">
+    <div class="step-box">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <div class="step-title">Acesse o Google AI Studio</div>
+        <div class="step-body">Abra <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a> e entre com sua conta Google.</div>
+      </div>
+    </div>
+    <div class="step-box">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <div class="step-title">Crie uma chave gratuita</div>
+        <div class="step-body">Clique em <strong style="color:#c8a84b">"Create API Key"</strong> e copie a chave gerada (começa com <code>AIza...</code>).</div>
+      </div>
+    </div>
+    <div class="step-box">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <div class="step-title">Cole aqui abaixo</div>
+        <div class="step-body">A chave fica salva só no seu aparelho. Ninguém mais tem acesso.</div>
+      </div>
+    </div>
+  </div>
+  <div class="key-input-wrap">
+    <input type="password" class="key-input" id="api-key-input" placeholder="Cole sua chave: AIza..." autocomplete="off" autocorrect="off" spellcheck="false"/>
+    <button class="btn-green" onclick="saveKey()">✓ Salvar e começar</button>
+  </div>
+</section>
+
+<!-- UPLOAD -->
+<section class="screen" id="upload-screen">
+  <div class="eyebrow">✦ Seu estudo diário ✦</div>
+  <h1 class="hero-title">Aprofunde seu <em>devocional</em> do dia</h1>
+  <p class="hero-sub">Tire uma foto da página e receba um estudo completo com referências bíblicas.</p>
+  <div id="drop-zone" class="upload-zone" onclick="document.getElementById('file-gallery').click()" ondragover="onDragOver(event)" ondragleave="onDragLeave()" ondrop="onDrop(event)">
+    <div class="upload-icon">📖</div>
+    <div class="upload-title">Envie a foto do devocional</div>
+    <div class="upload-hint">Tire uma foto ou escolha da galeria</div>
+    <div class="upload-btns">
+      <button class="btn-gold" onclick="event.stopPropagation();document.getElementById('file-camera').click()">📷 Abrir câmera</button>
+      <button class="btn-outline" onclick="event.stopPropagation();document.getElementById('file-gallery').click()">🖼️ Escolher da galeria</button>
+    </div>
+  </div>
+  <input type="file" id="file-camera" accept="image/*" capture="environment" style="display:none" onchange="onFileSelect(event)"/>
+  <input type="file" id="file-gallery" accept="image/*" style="display:none" onchange="onFileSelect(event)"/>
+  <div class="preview-wrap" id="preview-wrap">
+    <img id="preview-img" class="preview-img" src="" alt="Devocional"/>
+    <div class="preview-actions">
+      <button class="btn-gold" onclick="startAnalysis()">✦ Gerar Estudo</button>
+      <button class="btn-ghost" onclick="resetUpload()">Trocar imagem</button>
+    </div>
+  </div>
+  <div id="error-box" class="error-box"></div>
+  <div class="key-badge" id="key-badge" style="display:none">
+    ✅ Gemini grátis ativo &nbsp;·&nbsp;
+    <span style="cursor:pointer;text-decoration:underline;color:#8a7f6e" onclick="changeKey()">trocar chave</span>
+  </div>
+  <div class="install-banner" id="install-banner">
+    <div style="font-size:1.4rem;flex-shrink:0">📲</div>
+    <div class="install-text"><strong>Instalar como app:</strong> toque em <strong>Compartilhar</strong> → <strong>"Adicionar à Tela de Início"</strong></div>
+    <div class="install-close" onclick="closeInstallBanner()">✕</div>
+  </div>
+</section>
+
+<!-- LOADING -->
+<section class="screen" id="loading-screen">
+  <div class="orb">🕊️</div>
+  <div class="loading-title">Analisando o devocional...</div>
+  <div class="steps-load" id="steps-container"></div>
+</section>
+
+<!-- RESULTS -->
+<section class="screen" id="results-screen">
+  <div class="results-hdr">
+    <div class="results-eye">✦ Estudo do Dia ✦</div>
+    <h2 class="results-title" id="res-title"></h2>
+    <div class="results-verse" id="res-verse"></div>
+  </div>
+  <div class="results-body">
+    <div class="central" id="central-block" style="display:none">
+      <div class="central-lbl">💡 Ideia Central</div>
+      <div class="central-txt" id="central-txt"></div>
+    </div>
+    <div id="points-container"></div>
+    <div class="decl" id="decl-block" style="display:none">
+      <div class="decl-lbl">🕊️ Declaração do Dia</div>
+      <div class="decl-txt" id="decl-txt"></div>
+    </div>
+    <div class="new-wrap"><button class="btn-ghost" onclick="resetApp()">← Novo devocional</button></div>
+  </div>
+</section>
+</div>
+
+<nav class="bottom-nav" id="bottom-nav">
+  <button class="nav-btn" onclick="resetApp()"><span class="nav-icon">📖</span>Novo</button>
+  <button class="nav-btn active"><span class="nav-icon">✦</span>Estudo</button>
+  <button class="nav-btn" onclick="scrollToTop()"><span class="nav-icon">↑</span>Topo</button>
+</nav>
+
+<script>
+const STEPS=["Lendo o devocional...","Identificando os pontos centrais...","Buscando referências bíblicas...","Aprofundando cada ponto...","Organizando o estudo..."];
+const GEMINI_MODEL="gemini-2.0-flash";
+let currentFile=null,stepTimer=null,currentStep=0,apiKey=localStorage.getItem('gemini_key')||'';
+
+(function init(){
+  if(apiKey){showScreen('upload');document.getElementById('key-badge').style.display='flex';}
+  else showScreen('setup');
+  const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isStandalone=window.navigator.standalone===true;
+  if(isIOS&&!isStandalone&&!sessionStorage.getItem('banner-shown'))
+    setTimeout(()=>document.getElementById('install-banner').classList.add('show'),4000);
+  window.addEventListener('beforeinstallprompt',e=>e.preventDefault());
+})();
+
+function saveKey(){
+  const val=document.getElementById('api-key-input').value.trim();
+  if(!val||!val.startsWith('AIza')){alert('Chave inválida. Deve começar com "AIza..."');return;}
+  apiKey=val;localStorage.setItem('gemini_key',apiKey);
+  document.getElementById('key-badge').style.display='flex';showScreen('upload');
+}
+function changeKey(){localStorage.removeItem('gemini_key');apiKey='';document.getElementById('api-key-input').value='';document.getElementById('key-badge').style.display='none';showScreen('setup');}
+function closeInstallBanner(){document.getElementById('install-banner').classList.remove('show');sessionStorage.setItem('banner-shown','1');}
+
+function onDragOver(e){e.preventDefault();document.getElementById('drop-zone').classList.add('drag-over');}
+function onDragLeave(){document.getElementById('drop-zone').classList.remove('drag-over');}
+function onDrop(e){e.preventDefault();document.getElementById('drop-zone').classList.remove('drag-over');const f=e.dataTransfer.files[0];if(f)loadFile(f);}
+function onFileSelect(e){const f=e.target.files[0];if(f)loadFile(f);}
+function loadFile(file){
+  if(!file.type.startsWith('image/'))return;
+  currentFile=file;
+  const reader=new FileReader();
+  reader.onload=e=>{document.getElementById('preview-img').src=e.target.result;document.getElementById('drop-zone').style.display='none';document.getElementById('preview-wrap').style.display='block';hideError();};
+  reader.readAsDataURL(file);
+}
+
+async function startAnalysis(){
+  if(!currentFile||!apiKey)return;
+  showScreen('loading');currentStep=0;renderSteps(0);
+  stepTimer=setInterval(()=>{currentStep=(currentStep+1)%STEPS.length;renderSteps(currentStep);},2200);
+  try{
+    const base64=await fileToBase64(currentFile);
+    const result=await analyzeWithGemini(base64,currentFile.type||'image/jpeg');
+    clearInterval(stepTimer);renderResults(result);
+  }catch(err){
+    clearInterval(stepTimer);
+    showError('Erro ao analisar: '+(err.message||'tente com uma foto mais nítida.'));
+    showScreen('upload');
+  }
+}
+
+function fileToBase64(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=()=>rej(new Error('Falha ao ler arquivo'));r.readAsDataURL(file);});}
+
+async function analyzeWithGemini(base64,mimeType){
+  const prompt=`Você é um estudioso bíblico. Analise a imagem do devocional e gere um estudo aprofundado em português brasileiro.\n\nREGRAS:\n- NÃO interprete nem adicione opiniões — apenas expanda o que o texto diz\n- Busque referências bíblicas que corroborem cada ponto\n- Seja fiel ao conteúdo original\n\nRetorne APENAS JSON válido, sem markdown:\n{\n  "titulo": "título do devocional",\n  "versiculo_base": "versículo e referência",\n  "ideia_central": "resumo do tema em 2-3 linhas",\n  "declaracao": "frase de encerramento se houver",\n  "pontos": [\n    {\n      "titulo": "frase central do ponto",\n      "explicacao": "expansão em 3-4 linhas",\n      "referencias": [\n        { "referencia": "Livro X:Y", "texto": "o que diz sobre o tema" },\n        { "referencia": "Livro X:Y", "texto": "o que diz sobre o tema" },\n        { "referencia": "Livro X:Y", "texto": "o que diz sobre o tema" },\n        { "referencia": "Livro X:Y", "texto": "o que diz sobre o tema" }\n      ]\n    }\n  ]\n}\n\nGere entre 4 e 6 pontos, cada um com 4 referências bíblicas.`;
+
+  const url=`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
+  const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{inline_data:{mime_type:mimeType,data:base64}},{text:prompt}]}],generationConfig:{temperature:0.4,maxOutputTokens:4000}})});
+  const data=await res.json();
+  if(data.error)throw new Error(data.error.message);
+  const raw=data.candidates?.[0]?.content?.parts?.[0]?.text||'';
+  return JSON.parse(raw.replace(/```json|```/g,'').trim());
+}
+
+function renderSteps(active){
+  document.getElementById('steps-container').innerHTML=STEPS.map((s,i)=>`<div class="step-item" style="opacity:${i===active?1:.22};color:${i===active?'#c8a84b':'#8a7f6e'}">${i===active?'→ ':'   '}${s}</div>`).join('');
+}
+
+function renderResults(data){
+  document.getElementById('res-title').textContent=data.titulo||'';
+  document.getElementById('res-verse').textContent=data.versiculo_base?`"${data.versiculo_base}"`:'' ;
+  if(data.ideia_central){document.getElementById('central-txt').textContent=data.ideia_central;document.getElementById('central-block').style.display='block';}
+  const container=document.getElementById('points-container');container.innerHTML='';
+  (data.pontos||[]).forEach((p,i)=>{
+    const isOpen=i===0;const div=document.createElement('div');div.className='card';
+    div.innerHTML=`<div class="card-hdr" onclick="toggleCard(${i})"><div class="card-num">${i+1}</div><div class="card-ttl-wrap"><div class="card-ttl">${esc(p.titulo||'')}</div><div class="card-prev" id="prev-${i}" style="${isOpen?'display:none':''}">${esc((p.explicacao||'').slice(0,70))}...</div></div><div class="card-chev ${isOpen?'open':''}" id="chev-${i}">▼</div></div><div class="card-body" id="body-${i}" style="${isOpen?'':'display:none'}"><div class="card-exp">${esc(p.explicacao||'')}</div><div class="refs-lbl">Referências Bíblicas</div><div class="refs">${(p.referencias||[]).map(r=>`<div class="ref"><div class="ref-book">${esc(r.referencia)}</div><div class="ref-text">${esc(r.texto)}</div></div>`).join('')}</div></div>`;
+    container.appendChild(div);
+  });
+  if(data.declaracao){document.getElementById('decl-txt').textContent=`"${data.declaracao}"`;document.getElementById('decl-block').style.display='block';}
+  showScreen('results');document.getElementById('bottom-nav').classList.add('show');window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleCard(i){const body=document.getElementById(`body-${i}`);const chev=document.getElementById(`chev-${i}`);const prev=document.getElementById(`prev-${i}`);const isOpen=body.style.display!=='none';body.style.display=isOpen?'none':'block';prev.style.display=isOpen?'':'none';chev.className=`card-chev ${isOpen?'':'open'}`;}
+function esc(str){return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function showScreen(name){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(name+'-screen').classList.add('active');}
+function showError(msg){const el=document.getElementById('error-box');el.textContent='⚠️ '+msg;el.style.display='block';}
+function hideError(){document.getElementById('error-box').style.display='none';}
+function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'});}
+function resetUpload(){currentFile=null;document.getElementById('preview-img').src='';document.getElementById('preview-wrap').style.display='none';document.getElementById('drop-zone').style.display='block';document.getElementById('file-camera').value='';document.getElementById('file-gallery').value='';hideError();}
+function resetApp(){resetUpload();document.getElementById('central-block').style.display='none';document.getElementById('decl-block').style.display='none';document.getElementById('points-container').innerHTML='';document.getElementById('bottom-nav').classList.remove('show');showScreen('upload');window.scrollTo({top:0});}
+</script>
+</body>
+</html>
